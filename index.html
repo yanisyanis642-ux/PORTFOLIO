@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PORTFOLIO</title>
+<meta name="claude:search" content="Portfolio of stud-style 3D models for Roblox games, for commissions. Watch creatures walk, browse them by legends or animals, look through themed prop packs, and see what to send for a commission. Dark slate gallery with one red accent. Also: 3D modeler portfolio, Roblox model showcase, commission page.">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1f25;--ink:#eff1f4;--soft:#a9b0bb;--tile:#272c34;--line:#3a414c;--red:#c92a1c;--hot:#ff8475;--studio:#cdd2d9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,64px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
+p{max-width:56ch}img,video{display:block;max-width:100%}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(48px,7vw,96px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#a92014}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-size:19px;letter-spacing:-.02em;color:inherit;text-decoration:none;white-space:nowrap}
+.logo svg{width:34px;height:28px}
+.top a.l{color:inherit;text-decoration:none;font-weight:500;padding:10px 0}.top a.l:hover{color:var(--hot)}
+.top .btn{min-height:44px}
+
+.hero{display:grid;grid-template-columns:5fr 6fr;gap:16px 40px;align-items:center;padding-block:clamp(20px,3vw,40px) 0}
+.hero p{margin:18px 0 28px;font-size:19px;color:var(--soft);max-width:36ch}
+/* clips and pack renders have a white backdrop: multiply turns it into the studio grey */
+.studio{background:var(--studio);border-radius:18px;overflow:hidden;isolation:isolate}
+.studio>video,.studio>img{mix-blend-mode:multiply}
+/* six older clips have a grey floor (219,220,223): match it, brightening would erase the white player figure */
+.studio.floor{background:#dbdcdf;filter:brightness(.95)}
+.studio.floor>video{mix-blend-mode:normal}
+.show video{width:100%;height:clamp(260px,54vh,520px);object-fit:contain}
+.cap{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}.cap b{color:var(--ink);font-size:17px}
+.pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px}
+.pick button{background:var(--tile);border-radius:14px;padding:12px;height:clamp(76px,11vw,132px);border:2px solid transparent}
+.pick button[aria-pressed=true]{border-color:var(--hot)}
+.pick img,.g img{width:100%;height:100%;object-fit:contain}
+
+/* the Ruby Dragon has no transparent picture, so its tile is the studio */
+.pick button:has([src="c/RedDragon.webp"]),.g button i:has([src="c/RedDragon.webp"]){background:var(--studio)}
+[src="c/RedDragon.webp"]{mix-blend-mode:multiply}
+
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.head p{margin-top:10px;color:var(--soft)}
+.seg{display:flex;background:var(--tile);border-radius:24px;padding:4px}
+.seg button{min-height:44px;padding:0 20px;border-radius:22px;font-weight:600}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px 16px}
+.g button{text-align:left;display:block}
+.g i{display:block;aspect-ratio:1;background:var(--tile);border-radius:14px;padding:12%;margin-bottom:12px}
+.g button:hover i{background:var(--line)}
+.g b,.items b{display:block;font-weight:600;line-height:1.3}.g span,.items span{font-size:14px;color:var(--soft)}
+
+#props{border-top:1px solid var(--line)}
+.packs{display:grid;grid-template-columns:200px 1fr;gap:24px 48px;align-items:start}
+.list{display:grid;position:sticky;top:88px}
+.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-weight:500;border-bottom:1px solid var(--line);white-space:nowrap}
+.list span{color:var(--soft);font-size:14px}
+.list button:hover,.list [aria-pressed=true]{color:var(--hot)}.list [aria-pressed=true]{font-weight:800}
+#scene{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;object-position:50% 80%}
+.note{margin-top:12px;font-size:14px;color:var(--soft)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 16px;margin-top:32px}
+.items i{display:block;aspect-ratio:1;background:var(--studio) no-repeat;background-blend-mode:multiply;border-radius:14px;margin-bottom:10px}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px;border-top:1px solid var(--line);padding-block:48px}
+.facts p{margin-top:6px;color:var(--soft)}
+
+#commission{background:#a82216;color:#fff}
+#commission :focus-visible{outline-color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px}
+.two p{margin-top:16px;font-size:19px}
+.who b{font-weight:800;user-select:all;overflow-wrap:anywhere}
+ul{list-style:none;margin:12px 0 0;padding:0}li{padding:13px 0;border-bottom:1px solid #ffffff59}li:last-child{border:0}
+footer{padding-block:28px;font-size:14px;color:var(--soft)}footer p{max-width:none}
+
+dialog{border:0;padding:0;border-radius:18px;width:min(640px,100vw - 32px);max-height:calc(100dvh - 32px);color:var(--ink);background:var(--bg)}
+dialog::backdrop{background:#0b0d10d9}
+#stage{border-radius:0;height:min(58dvh,520px);padding:12px}
+#stage>*{width:100%;height:100%;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 20px;border-top:1px solid var(--line)}
+.bar div{margin-right:auto}.bar p{font-size:15px;color:var(--soft)}
+.bar button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--tile);font-weight:600}.bar button:hover{background:var(--line)}
+
+@media(max-width:860px){
+.show video{height:auto;aspect-ratio:460/424}
+.packs{grid-template-columns:minmax(0,1fr)}
+.list{position:static;display:flex;scrollbar-width:none;gap:8px;overflow-x:auto;margin-inline:-20px;padding:4px 20px 10px}
+.list button{flex:none;border:0;background:var(--tile);border-radius:22px;padding:0 16px}
+.list [aria-pressed=true]{background:var(--ink);color:var(--bg)}.list [aria-pressed=true] span{color:var(--bg)}
+.facts,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.top a.l{display:none}.hero{grid-template-columns:minmax(0,1fr)}
+.pick{grid-template-columns:repeat(3,1fr)}.g{grid-template-columns:1fr 1fr;gap:22px 12px}.items{grid-template-columns:repeat(3,1fr);gap:20px 12px}
+.items b{font-size:15px}.logo{font-size:17px}.seg{width:100%}.seg button{flex:1}
+.bar div{flex:1 0 100%}.bar button{flex:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="top"><div class="w"><a class="logo" href="#top"><svg viewBox="0 0 34 28" aria-hidden="true"><path fill="#eff1f4" d="M0 28 11 11l5 2-7 15z"/><path fill="#e5402f" d="M12 28 22 2l12 26z"/></svg>PORTFOLIO</a>
+<a class="l" href="#creatures">Creatures</a><a class="l" href="#props">Props</a><a class="btn" href="#commission">Commission</a></div></div>
+<main id="top">
+<div class="w hero"><div><h1>Stud-style models for Roblox games</h1><p>Creatures that move and props that match, built in one style. Choose what you like and commission your own.</p><a class="btn" href="#creatures">Browse the models</a></div>
+<div class="show"><div class="studio"><video id="hv" muted loop playsinline></video></div><div class="cap"><b id="hn"></b><span id="hi"></span></div></div>
+<div class="pick" id="pick" role="group" aria-label="Choose the featured creature"></div></div>
+<section id="creatures"><div class="w"><div class="head"><div><h2>Creatures</h2><p>Select one to watch it move.</p></div><div class="seg" id="seg" role="group" aria-label="Creature type"><button data-k="leg">Legends</button><button data-k="ani">Animals</button></div></div><div class="g" id="g"></div></div></section>
+<section id="props"><div class="w"><div class="head"><div><h2>Prop packs</h2><p><span id="count"></span> props in matching sets, enough to dress a whole area.</p></div></div>
+<div class="packs"><div class="list" id="list" role="group" aria-label="Choose a pack"></div><div><div class="studio"><img id="scene" alt="" width="1600" height="900"></div><p class="note">The grey figure is a Roblox player, 5 studs tall.</p><div class="items" id="items"></div></div></div></div></section>
+<div class="w facts"><div><h3>Light</h3><p>Every prop mesh stays under 20,000 triangles.</p></div><div><h3>Ready to move</h3><p>Creatures are split into jointed parts that walk, fly, swim, hop or crawl.</p></div><div><h3>True to scale</h3><p>Everything is sized in studs beside a 5-stud player.</p></div></div>
+<section id="commission"><div class="w two"><div><h2>Commission a model</h2><p>A creature, a prop or a full pack in this style. Price and timing depend on the model.</p><p class="who">Discord: <b>yanis.93300</b><br>Roblox: <b>THE_YANIS</b></p></div>
+<div><h3>What to send</h3><ul><li>What you need, and how many models</li><li>Reference images, or a model from this page</li><li>Static or moving</li><li>Size in studs and any triangle limit</li><li>Your deadline and budget</li></ul></div></div></section>
+</main>
+<footer><div class="w"><p>PORTFOLIO by THE_YANIS. Independent work, not affiliated with Roblox Corporation.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dn"><div id="stage"></div><div class="bar"><div><h3 id="dn"></h3><p id="di"></p></div><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></dialog>
+<script>
+{
+const DATA = {"creatures":[{"id":"Abyssor","tri":null,"move":null,"v":true},{"id":"Astraleth","tri":36496,"move":"swim","v":true},{"id":"Aurorel","tri":null,"move":null,"v":true},{"id":"Axolotl","tri":10448,"move":"walk","v":true},{"id":"Bear","tri":10008,"move":"walk","v":true},{"id":"Brakmor","tri":null,"move":null,"v":true},{"id":"Capybara","tri":9290,"move":"walk","v":true},{"id":"Cat","tri":7149,"move":"walk","v":true},{"id":"Cerbrax","tri":34380,"move":"walk","v":true},{"id":"Chick","tri":5675,"move":"walk","v":true},{"id":"Cow","tri":8474,"move":"walk","v":true},{"id":"Crab","tri":8432,"move":"crawl","v":true},{"id":"CrystalStag","tri":18054,"move":"walk","v":true},{"id":"Dog","tri":4038,"move":"walk","v":true},{"id":"Duck","tri":7640,"move":"walk","v":true},{"id":"Elephant","tri":10742,"move":"walk","v":true},{"id":"FireLion","tri":25302,"move":"walk","v":true},{"id":"Fox","tri":6998,"move":"walk","v":true},{"id":"Frog","tri":8376,"move":"hop","v":true},{"id":"Giraffe","tri":11169,"move":"walk","v":true},{"id":"Givralith","tri":28432,"move":"walk","v":true},{"id":"Griffon","tri":null,"move":null,"v":true},{"id":"Hamster","tri":6722,"move":"walk","v":true},{"id":"Horse","tri":7954,"move":"walk","v":true},{"id":"JadeDragon","tri":12814,"move":"walk","v":true},{"id":"Kitsaro","tri":31027,"move":"walk","v":true},{"id":"Koala","tri":10424,"move":"walk","v":true},{"id":"Lion","tri":9568,"move":"walk","v":true},{"id":"Monkey","tri":6289,"move":"walk","v":true},{"id":"Noctelan","tri":null,"move":null,"v":true},{"id":"Otter","tri":8034,"move":"walk","v":true},{"id":"Paladin","tri":null,"move":null,"v":true},{"id":"Panda","tri":6014,"move":"walk","v":true},{"id":"Penguin","tri":6050,"move":"walk","v":true},{"id":"Pig","tri":9100,"move":"walk","v":true},{"id":"Rabbit","tri":5240,"move":"hop","v":true},{"id":"Raccoon","tri":9068,"move":"walk","v":true},{"id":"RedDragon","tri":41150,"move":"walk","v":true},{"id":"Rex","tri":9132,"move":"walk","v":true},{"id":"Rooster","tri":10848,"move":"walk","v":true},{"id":"Seraphin","tri":null,"move":null,"v":false},{"id":"Sheep","tri":6466,"move":"walk","v":true},{"id":"Skorpyre","tri":27068,"move":"crawl","v":true},{"id":"Slime","tri":9008,"move":"hop","v":true},{"id":"Solaryx","tri":37433,"move":"fly","v":true},{"id":"StormDragon","tri":21060,"move":"walk","v":true},{"id":"Tiger","tri":10378,"move":"walk","v":true},{"id":"Tortoise","tri":10886,"move":"walk","v":true}],"packs":[{"id":"HatchLab","items":[["Incubator",8406],["HeatLamp",3720],["EggScale",3692],["ConveyorBelt",4392],["HatchPod",7030],["FusionMachine",9840],["EggVault",7748],["EggCart",11536]]},{"id":"EggsLegends","items":[["StormEgg",3922],["StagEgg",2060],["LionEgg",2974],["JadeEgg",4062],["RubyEgg",5742],["KitsuneEgg",2174],["PhoenixEgg",3502],["FrostEgg",3640],["WhaleEgg",3696],["ScorpionEgg",5127],["HoundEgg",7362],["SeraphEgg",3098]]},{"id":"EggsElements","items":[["FireEgg",3078],["IceEgg",1194],["ForestEgg",1814],["StormEgg",1916],["RoyalEgg",2380],["VoidEgg",1497],["OceanEgg",2736],["GalaxyEgg",2198],["CandyEgg",2595]]},{"id":"EggsRarity","items":[["CommonEgg",783],["UncommonEgg",2098],["RareEgg",2982],["EpicEgg",3064],["LegendaryEgg",3792],["MythicEgg",5084],["DivineEgg",3178],["SecretEgg",1972],["HatchedShell",1303]]},{"id":"EggsAnimals","items":[["DogEgg",2430],["CatEgg",2397],["RabbitEgg",2375],["CowEgg",2457],["PigEgg",2327],["FoxEgg",2258],["PandaEgg",2490],["TigerEgg",3009],["FrogEgg",2484],["PenguinEgg",2146]]},{"id":"Nests","items":[["StrawNest",6160],["TwigNest",6523],["LeafNest",5846],["StoneNest",4822],["IceNest",2434],["LavaNest",7704],["CloudNest",4520],["CrystalNest",2140],["RoyalNest",6670]]},{"id":"StealBase","items":[["PedestalWood",3128],["PedestalGold",2470],["PedestalMythic",1474],["LaserGate",3312],["ShopStall",7088],["LuckyWheel",2476],["WheelDisc",3384],["Leaderboard",2752],["RebirthAltar",5844],["MagicPortal",4156],["CashRegister",3318],["BearTrap",1692],["SirenPost",1674]]},{"id":"Treasure","items":[["ChestClosed",6828],["ChestOpen",18798],["RoyalChest",9934],["GoldPile",14542],["GemPile",6132],["Crown",4528],["GoldenIdol",6184],["CoinStack",8576],["TreasureMap",3517],["DragonHoard",17844]]},{"id":"TreesForest","items":[["OakTree",5859],["PineTree",4702],["BirchTree",5780],["WillowTree",6250],["CherryTree",6339],["MapleTree",6547],["PalmTree",5710],["AncientTree",9478],["BerryBush",6400]]},{"id":"Nature","items":[["Boulder",1358],["MossRock",1964],["RockArch",4775],["CrystalCluster",620],["Geode",1770],["Tulips",2200],["Sunflower",2212],["GiantMushroom",2210],["FairyMushrooms",3640],["Cactus",4790],["CactusBall",2614],["FallenLog",2624],["Stump",1494],["SnapPlant",2972]]},{"id":"Fences","items":[["WoodFence",2838],["WoodPost",968],["WoodGate",3604],["StoneWall",5072],["StonePillar",1006],["StoneArch",3260],["IronFence",3230],["IronPost",528],["HedgeWall",8228],["HedgeArch",14796],["RopeFence",4158],["CrystalFence",898]]},{"id":"Lights","items":[["StreetLantern",2504],["StandingTorch",3494],["Brazier",5406],["PaperLanterns",9568],["CrystalLamp",1232],["CandleGroup",3530],["MushroomLamp",4462],["Campfire",4794],["TikiTorch",4904],["StarLamp",3474]]},{"id":"Food","items":[["Burger",2552],["HotDog",1100],["Fries",1076],["PizzaSlice",1460],["Taco",2440],["Donut",2592],["IceCream",3476],["Cupcake",1772],["BirthdayCake",8390],["Watermelon",1352],["Sushi",2570],["BubbleTea",2662]]},{"id":"WinterFest","items":[["ChristmasTree",19122],["Snowman",3136],["GiftStack",3412],["SantaSleigh",5402],["CandyArch",4196],["Igloo",4565],["SnowGlobe",3790],["Nutcracker",5928],["GingerHouse",10796],["Fireplace",12772]]},{"id":"Spooky","items":[["JackLantern",1500],["PumpkinStack",3112],["Tombstone",1296],["AngelGrave",1898],["Coffin",1596],["Cauldron",2953],["Scarecrow",2976],["HauntedTree",2317],["SkullPile",2819],["WebPost",1610],["CandySack",2648],["WitchBroom",2308]]}]};
+const $ = i => document.getElementById(i), num = n => n.toLocaleString('en-US');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NAMES = {RedDragon:'Ruby Dragon',Rex:'T-Rex',ChestOpen:'Open Chest',ChestClosed:'Closed Chest',PedestalGold:'Gold Pedestal',PedestalWood:'Wood Pedestal',PedestalMythic:'Mythic Pedestal'};
+const name = s => NAMES[s] || s.replace(/([a-z])([A-Z])/g, '$1 $2');
+const by = Object.fromEntries(DATA.creatures.map(c => [c.id, c]));
+const leg = 'RedDragon Kitsaro Skorpyre JadeDragon StormDragon FireLion Givralith Solaryx Astraleth Cerbrax CrystalStag Seraphin Paladin Griffon Noctelan Aurorel Abyssor Brakmor'.split(' ').concat(DATA.creatures.filter(c => c.kind === 'leg').map(c => c.id));
+const sets = {leg, ani: DATA.creatures.map(c => c.id).filter(i => !leg.includes(i))};
+const MOVE = {walk:'Walks',fly:'Flies',swim:'Swims',hop:'Hops',crawl:'Crawls'};
+const LATE = {Abyssor:'fly',Aurorel:'walk',Brakmor:'walk',Griffon:'walk',Noctelan:'walk',Paladin:'walk'};
+const info = c => [MOVE[c.move || LATE[c.id]] || 'Picture only', c.tri && num(c.tri) + ' triangles'].filter(Boolean).join(', ');
+const press = (box, key, val) => { for (const b of box.children) b.setAttribute('aria-pressed', b.dataset[key] === val); };
+
+// featured creature
+const feature = id => {
+  press($('pick'), 'f', id);
+  const v = $('hv'); v.src = `v/${id}.mp4`; v.controls = still; v.setAttribute('aria-label', name(id) + ' moving');
+  if (!still) v.play().catch(() => { v.controls = true; });
+  $('hn').textContent = name(id); $('hi').textContent = info(by[id]);
+};
+$('pick').innerHTML = ['RedDragon','Kitsaro','Skorpyre','JadeDragon','Tiger','Axolotl'].map(i => `<button data-f="${i}" aria-label="${name(i)}"><img src="c/${i}.webp" alt=""></button>`).join('');
+$('pick').onclick = e => { const b = e.target.closest('[data-f]'); if (b) feature(b.dataset.f); };
+feature('RedDragon');
+
+// creature grid and viewer
+let kind = 'leg', at = 0;
+const grid = k => {
+  kind = k; press($('seg'), 'k', k);
+  $('g').innerHTML = sets[k].map((i, n) => `<button data-n="${n}"><i><img src="c/${i}.webp" alt="" loading="lazy"></i><b>${name(i)}</b><span>${info(by[i])}</span></button>`).join('');
+};
+$('seg').onclick = e => { const b = e.target.closest('[data-k]'); if (b) grid(b.dataset.k); };
+const view = n => {
+  const l = sets[kind]; at = (n + l.length) % l.length; const c = by[l[at]];
+  $('stage').innerHTML = c.v ? `<video src="v/${c.id}.mp4" ${still ? 'controls' : 'autoplay'} muted loop playsinline aria-label="${name(c.id)} moving"></video>` : `<img src="c/${c.id}.webp" alt="${name(c.id)}">`;
+  $('stage').className = c.v ? LATE[c.id] ? 'studio floor' : 'studio' : '';
+  $('dn').textContent = name(c.id); $('di').textContent = info(c);
+};
+$('g').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { view(+b.dataset.n); $('dlg').showModal(); $('next').focus(); } };
+$('prev').onclick = () => view(at - 1); $('next').onclick = () => view(at + 1); $('close').onclick = () => $('dlg').close();
+$('dlg').onkeydown = e => { if (e.key === 'ArrowLeft') view(at - 1); if (e.key === 'ArrowRight') view(at + 1); };
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('dlg').onclose = () => { $('stage').innerHTML = ''; };
+grid('leg');
+
+// prop packs
+const PN = {EggsLegends:'Legend eggs',EggsElements:'Element eggs',EggsRarity:'Rarity eggs',EggsAnimals:'Animal eggs',HatchLab:'Hatch lab',StealBase:'Player base',TreesForest:'Trees',WinterFest:'Winter',Spooky:'Halloween'};
+const pn = p => PN[p.id] || p.id;
+$('count').textContent = DATA.packs.reduce((n, p) => n + p.items.length, 0);
+$('list').innerHTML = DATA.packs.map(p => `<button data-p="${p.id}">${pn(p)}<span>${p.items.length}</span></button>`).join('');
+const pack = id => {
+  const p = DATA.packs.find(p => p.id === id), n = p.items.length;
+  press($('list'), 'p', id);
+  $('scene').src = `p/${id}.webp`; $('scene').alt = pn(p) + ' pack, all props together';
+  $('items').innerHTML = p.items.map(([q, t], i) => `<div><i style="background-image:url(p/${id}-items.webp);background-size:${n * 100}% 100%;background-position:${i / (n - 1) * 100}% 0"></i><b>${name(q)}</b><span>${num(t)} triangles</span></div>`).join('');
+};
+$('list').onclick = e => { const b = e.target.closest('[data-p]'); if (b) pack(b.dataset.p); };
+pack('HatchLab');
+}
+</script></body></html>
