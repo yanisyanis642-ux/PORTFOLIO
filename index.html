@@ -34,12 +34,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* six older clips have a grey floor (219,220,223): match it, brightening would erase the white player figure */
 .studio.floor{background:#dbdcdf;filter:brightness(.95)}
 .studio.floor>video{mix-blend-mode:normal}
+/* the No stud clips keep their blue sky: the same gradient carries it on to the panel's sides */
+.studio.sky{background:linear-gradient(#607cb0 20%,#6886bc 45%,#6886bc 58%,#6582b8 78%)}.studio.sky>video{mix-blend-mode:normal}
 .show video{width:100%;height:clamp(260px,54vh,520px);object-fit:contain}
-.cap{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}.cap b{color:var(--ink);font-size:17px}
+.cap{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}.cap b{flex:none;color:var(--ink);font-size:17px}
 .pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px}
 .pick button{background:var(--tile);border-radius:14px;padding:12px;height:clamp(76px,11vw,132px);border:2px solid transparent}
 .pick button[aria-pressed=true]{border-color:var(--hot)}
 .pick img,.g img{width:100%;height:100%;object-fit:contain}
+.pick .sky{padding:0;overflow:hidden}.pick .sky img{object-fit:cover}
 
 /* the two styles: each is its own block, No stud on a darker ground */
 .part>.w:first-child{padding-top:clamp(48px,7vw,96px)}
@@ -113,7 +116,7 @@ dialog::backdrop{background:#0b0d10d9}
 <main id="top">
 <div class="w hero"><div><h1>3D models for Roblox games</h1><p>Two styles: chunky studs, or smooth and detailed with no stud. Choose what you like and commission your own.</p><div class="go"><a class="btn" href="#studs">See Studs</a><a class="btn alt" href="#nostud">See No stud</a></div></div>
 <div class="show"><div class="studio"><video id="hv" muted loop playsinline></video></div><div class="cap"><b id="hn"></b><span id="hi"></span></div></div>
-<div class="pick" id="pick" role="group" aria-label="Choose the featured creature"></div></div>
+<div class="pick" id="pick" role="group" aria-label="Choose the featured model"></div></div>
 <div class="part" id="studs"><div class="w"><h2>Studs</h2><p>Chunky models covered in studs, made to match classic Roblox parts.</p></div>
 <section id="creatures"><div class="w"><div class="head"><div><h3>Creatures</h3><p>Select one to watch it move.</p></div><div class="seg" id="seg" role="group" aria-label="Creature type"><button data-k="leg">Legends</button><button data-k="ani">Animals</button></div></div><div class="g" id="g"></div></div></section>
 <section id="props"><div class="w"><div class="head"><div><h3>Prop packs</h3><p><span id="count"></span> props in matching sets, enough to dress a whole area.</p></div></div>
@@ -135,7 +138,7 @@ const $ = i => document.getElementById(i), num = n => n.toLocaleString('en-US');
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NAMES = {PereNoel:'Evil Santa',Capyhotte:'Gift Capybara',Sapinours:'Christmas Tree Bear',Bonhomuscle:'Muscle Snowman',Buchat:'Yule Log Cat',Dindaura:'Cool Turkey',Painepic:'Gingerbread Man',NoelEgg:'Christmas Egg',RedDragon:'Ruby Dragon',Rex:'T-Rex',ChestOpen:'Open Chest',ChestClosed:'Closed Chest',PedestalGold:'Gold Pedestal',PedestalWood:'Wood Pedestal',PedestalMythic:'Mythic Pedestal'};
 const name = s => NAMES[s] || s.replace(/([a-z])([A-Z])/g, '$1 $2');
-const by = Object.fromEntries(DATA.creatures.map(c => [c.id, c]));
+const by = Object.fromEntries(DATA.creatures.concat(DATA.showcase).map(c => [c.id, c]));
 const leg = 'RedDragon Kitsaro Skorpyre JadeDragon StormDragon FireLion Givralith Solaryx Astraleth Cerbrax CrystalStag Seraphin Paladin Griffon Noctelan Aurorel Abyssor Brakmor'.split(' ').concat(DATA.creatures.filter(c => c.kind === 'leg').map(c => c.id));
 const sets = {leg, ani: DATA.creatures.map(c => c.id).filter(i => !leg.includes(i))};
 const MOVE = {walk:'Walks',fly:'Flies',swim:'Swims',hop:'Hops',crawl:'Crawls'};
@@ -148,11 +151,12 @@ const feature = id => {
   press($('pick'), 'f', id);
   const v = $('hv'); v.src = `v/${id}.mp4`; v.controls = still; v.setAttribute('aria-label', name(id) + ' moving');
   if (!still) v.play().catch(() => { v.controls = true; });
-  $('hn').textContent = name(id); $('hi').textContent = info(by[id]);
+  $('hn').textContent = name(id); $('hi').textContent = by[id].text || info(by[id]);
+  v.parentNode.classList.toggle('sky', !!by[id].text);
 };
-$('pick').innerHTML = ['RedDragon','Kitsaro','Skorpyre','JadeDragon','Tiger','Axolotl'].map(i => `<button data-f="${i}" aria-label="${name(i)}"><img src="c/${i}.webp" alt=""></button>`).join('');
+$('pick').innerHTML = ['Azuryn','Auridrak','RedDragon','Kitsaro','Skorpyre','JadeDragon'].map(i => `<button data-f="${i}" class="${by[i].text ? 'sky' : ''}" aria-label="${name(i)}"><img src="c/${i}.webp" alt=""></button>`).join('');
 $('pick').onclick = e => { const b = e.target.closest('[data-f]'); if (b) feature(b.dataset.f); };
-feature('RedDragon');
+feature('Azuryn');
 
 // detailed characters: a clip plays only while it is on screen
 $('show').innerHTML = DATA.showcase.map(c => `<div class="char"><video src="v/${c.id}.mp4" width="720" height="720" muted loop playsinline preload="metadata" ${still ? 'controls' : ''} aria-label="${name(c.id)} moving"></video><div><h3>${name(c.id)}</h3><p>${c.text}</p>${c.views ? `<img src="c/${c.id}-views.webp" width="1600" height="600" loading="lazy" alt="${name(c.id)} from the front, the back and both sides">` : ''}</div></div>`).join('');
