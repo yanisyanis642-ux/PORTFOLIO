@@ -1,195 +1,235 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PORTFOLIO</title>
-<meta name="claude:search" content="Portfolio of 3D models for Roblox games, for commissions: two styles, Studs (creatures and prop packs) and No stud (detailed characters). Watch creatures walk, browse them by legends or animals, look through themed prop packs, and see what to send for a commission. Dark slate gallery with one red accent. Also: 3D modeler portfolio, Roblox model showcase, commission page.">
-<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="3D models for Roblox games by THE_YANIS: R6 characters, creatures, weapons and prop packs, smooth or covered in studs. Open for commissions.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1b1f25;--ink:#eff1f4;--soft:#a9b0bb;--tile:#272c34;--line:#3a414c;--red:#c92a1c;--hot:#ff8475;--studio:#cdd2d9}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:68px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(36px,5.2vw,64px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
-p{max-width:56ch}img,video{display:block;max-width:100%}
-.w{width:min(1200px,100% - 40px);margin-inline:auto}
-section{padding-block:clamp(48px,7vw,96px)}
+:root{--ink:#0b0c0e;--soft:#5d636d;--mist:#f3f4f5;--line:#e3e5e8;--hot:#ff4d2e;--night:#0b0c0e;--night2:#17191d;--dim:#a4aab4;--r:32px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3,.logo{font-family:"Funnel Display",system-ui,sans-serif;font-weight:600;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(52px,9.5vw,152px);line-height:.92}h3{font-size:clamp(24px,2.2vw,32px)}
+p{max-width:46ch;text-wrap:pretty}img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.btn:hover{background:#a92014}
+.w{width:min(1440px,100% - 64px);margin-inline:auto}
+.lead{margin-top:24px;font-size:clamp(18px,1.5vw,22px);line-height:1.4;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#31353c}.btn.alt{background:var(--mist);color:var(--ink)}.btn.alt:hover{background:var(--line)}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .w{display:flex;align-items:center;gap:28px;height:68px}
-.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:800;font-size:19px;letter-spacing:-.02em;color:inherit;text-decoration:none;white-space:nowrap}
-.logo svg{width:34px;height:28px}
-.top a.l{color:inherit;text-decoration:none;font-weight:500;padding:10px 0}.top a.l:hover{color:var(--hot)}
-.top .btn{min-height:44px}
+/* floating menu */
+.top{position:fixed;z-index:9;top:16px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:4px;max-width:calc(100% - 32px);padding:6px;border-radius:32px;background:#ffffffd9;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px #0b0c0e14,0 8px 30px #0b0c0e1a}
+.top a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;color:inherit;text-decoration:none;font-weight:500;white-space:nowrap}
+.top a:hover{background:#0b0c0e0f}.top .logo{gap:9px;font-weight:700;letter-spacing:-.02em}.logo svg{flex:none;width:28px;height:23px}
+.top .btn{color:#fff;font-weight:600}.top .btn:hover{background:#31353c}
 
-.hero{display:grid;grid-template-columns:5fr 6fr;gap:16px 40px;align-items:center;padding-block:clamp(20px,3vw,40px) 0}
-.hero p{margin:18px 0 28px;font-size:19px;color:var(--soft);max-width:36ch}
-/* clips and pack renders have a white backdrop: multiply turns it into the studio grey */
-.studio{background:var(--studio);border-radius:18px;overflow:hidden;isolation:isolate}
-.studio>video,.studio>img{mix-blend-mode:multiply}
-/* six older clips have a grey floor (219,220,223): match it, brightening would erase the white player figure */
-.studio.floor{background:#dbdcdf;filter:brightness(.95)}
-.studio.floor>video{mix-blend-mode:normal}
-/* the No stud clips keep their blue sky: the same gradient carries it on to the panel's sides */
-.studio.sky{background:linear-gradient(#607cb0 20%,#6886bc 45%,#6886bc 58%,#6582b8 78%)}.studio.sky>video{mix-blend-mode:normal}
-.show video{width:100%;height:clamp(260px,54vh,520px);object-fit:contain}
-.cap{margin-top:12px;display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--soft)}.cap b{flex:none;color:var(--ink);font-size:17px}
-.pick{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px}
-.pick button{background:var(--tile);border-radius:14px;padding:12px;height:clamp(76px,11vw,132px);border:2px solid transparent}
-.pick button[aria-pressed=true]{border-color:var(--hot)}
-.pick img,.g img{width:100%;height:100%;object-fit:contain}
-.pick .sky{padding:0;overflow:hidden}.pick .sky img{object-fit:cover}
+/* first screen: one character, its name behind it */
+.stage{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate}
+.ghost{position:absolute;z-index:-2;left:0;right:0;top:15%;text-align:center;font:600 min(20vw,calc(168vw/var(--n)))/.9 "Funnel Display",sans-serif;letter-spacing:-.05em;color:#eef0f2;white-space:nowrap}
+.stage video{position:absolute;z-index:-1;left:50%;bottom:2svh;translate:-50% 0;height:min(84svh,66vw);aspect-ratio:1;mix-blend-mode:multiply}
+.swap{animation:in .5s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{transform:translateY(28px) scale(.96)}}
+.foot{position:absolute;inset:auto 0 32px}.foot .w{display:flex;justify-content:space-between;align-items:end;gap:24px}
+h1{font-size:clamp(38px,3.9vw,64px);max-width:7.2em}.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.who{width:min(360px,30vw)}.who .now{display:flex;align-items:end;gap:12px;margin-bottom:14px}.who .now div{margin-right:auto}.who p{margin-top:6px;font-size:15px;line-height:1.35;color:var(--soft)}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.picks button{position:relative;aspect-ratio:4/5;padding:6px 4px 10px;border-radius:16px;background:var(--mist);overflow:hidden;transition:background .2s}
+.picks button:hover{background:var(--line)}.picks img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+/* the bar follows the clip */
+.picks button::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--hot);transform:scaleX(0);transform-origin:0 0}
+.picks [aria-pressed=true]{background:var(--line)}.picks [aria-pressed=true]::after{transform:scaleX(var(--p,0))}
+.play{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--mist);font-size:15px;font-weight:600}.play:hover{background:var(--line)}
 
-/* the two styles: each is its own block, No stud on a darker ground */
-.part>.w:first-child{padding-top:clamp(48px,7vw,96px)}
-.part h2{font-size:clamp(44px,7vw,84px)}.part>.w>p{margin-top:14px;font-size:19px;color:var(--soft)}
-.part .head h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em}
-.part>section{padding-block:clamp(36px,4.5vw,64px)}
-#studs{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line)}#nostud{background:#12151a}
-.go{display:flex;flex-wrap:wrap;gap:12px}.alt{background:var(--tile)}.alt:hover{background:var(--line)}
+/* scroll turns the character */
+.turn{height:320svh}.turn>div{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.turn h2{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;z-index:-1}
+.spin{position:absolute;left:50%;top:52%;translate:-50% -50%;height:min(88svh,92vw);aspect-ratio:1;background:0 0/600% 600% no-repeat}
+.turn p{position:absolute;bottom:40px;left:0;right:0;margin:auto;text-align:center;color:var(--soft)}
 
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
-.head p{margin-top:10px;color:var(--soft)}
-.seg{display:flex;background:var(--tile);border-radius:24px;padding:4px}
-.seg button{min-height:44px;padding:0 20px;border-radius:22px;font-weight:600}
-.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px 16px}
-.g button{text-align:left;display:block}
-.g i{display:block;aspect-ratio:1;background:var(--tile);border-radius:14px;padding:12%;margin-bottom:12px}
-.g{align-items:start}.g .full{padding:0;overflow:hidden}.g .full img{object-fit:cover}
-.g button:hover i{background:var(--line)}
-.g b,.items b{display:block;font-weight:600;line-height:1.3}.g span,.items span{font-size:14px;color:var(--soft)}
+/* creatures: full screens that slide over each other */
+.scene{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;border-radius:var(--r) var(--r) 0 0;background:var(--mist);isolation:isolate}
+.scene:nth-child(odd) .play{background:#fff}
+.scene:nth-child(even){background:#fff;box-shadow:0 -1px 0 var(--line)}
+.scene video{position:absolute;z-index:-1;right:2vw;bottom:0;height:min(100svh,64vw);aspect-ratio:1;mix-blend-mode:multiply}
+.scene:nth-child(even) video{right:auto;left:2vw}
+.scene .w{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:48px}
+.scene:nth-child(even) .w{align-items:flex-end}.scene .txt{width:min(460px,38vw)}
+.scene h3{font-size:clamp(48px,7.4vw,118px);line-height:.9}.scene p{margin:18px 0 20px;font-size:19px;color:var(--soft)}
+.scene img{width:100%;height:auto;margin-bottom:20px;mix-blend-mode:multiply}
+.title{padding-block:clamp(110px,15vw,220px) clamp(48px,6vw,88px)}
 
-.char{display:grid;grid-template-columns:5fr 6fr;gap:20px 40px;align-items:center}
-.char+.char{margin-top:56px}
-.char video,.char img{width:100%;height:auto;border-radius:18px;background:#5f7cb6}
-.char p{margin:6px 0 20px;color:var(--soft)}
-#props{border-top:1px solid var(--line)}
-.packs{display:grid;grid-template-columns:200px 1fr;gap:24px 48px;align-items:start}
-.list{display:grid;position:sticky;top:88px}
-.list button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;font-weight:500;border-bottom:1px solid var(--line);white-space:nowrap}
-.list span{color:var(--soft);font-size:14px}
-.list button:hover,.list [aria-pressed=true]{color:var(--hot)}.list [aria-pressed=true]{font-weight:800}
-#scene{width:100%;height:auto;aspect-ratio:16/9}
-.note{margin-top:12px;font-size:14px;color:var(--soft)}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:24px 16px;margin-top:32px}
-.items i{display:block;aspect-ratio:1;background:var(--studio) no-repeat;background-blend-mode:multiply;border-radius:14px;margin-bottom:10px}
+/* weapons */
+.rack{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.rack div{position:relative;grid-column:span 2;height:clamp(340px,34vw,520px);border-radius:var(--r);background:var(--mist);overflow:hidden;isolation:isolate}
+.rack div:nth-child(-n+2){grid-column:span 3}
+.rack video{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.rack h3{position:absolute;left:24px;top:24px;max-width:60%}.rack .play{position:absolute;right:16px;top:16px;background:#fff}
 
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px;border-top:1px solid var(--line);padding-block:48px}
-.facts p{margin-top:6px;color:var(--soft)}
+/* studs, at night */
+.night{margin-top:clamp(110px,15vw,220px);padding-bottom:clamp(80px,10vw,150px);border-radius:var(--r) var(--r) 0 0;background:var(--night);color:#fff}
+.night .lead,.night .soft{color:var(--dim)}.night .btn.alt{background:var(--night2);color:#fff}
+.bar2{display:flex;flex-wrap:wrap;align-items:end;gap:16px;margin-bottom:28px}.bar2>div:first-child{margin-right:auto}.bar2 p{margin-top:10px}
+.seg,.arrows{display:flex;gap:4px;padding:4px;border-radius:28px;background:var(--night2)}
+.seg button,.arrows button{min-height:44px;padding:0 18px;border-radius:22px;font-weight:600}.seg button:hover,.arrows button:hover{background:#2a2d33}
+.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:#fff;color:var(--ink)}
+.rail{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:clamp(220px,21vw,300px);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-block:4px;padding-inline:max(32px,(100% - 1440px)/2);scroll-padding-inline:max(32px,(100% - 1440px)/2)}
+.rail button{scroll-snap-align:start;text-align:left;padding:18px;border-radius:28px;background:var(--night2);transition:background .2s}
+.rail button:hover{background:#23262c}
+.rail img{width:100%;aspect-ratio:1.1;object-fit:contain;margin-bottom:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.rail button:hover img{transform:scale(1.07)}
+.rail b{display:block;font-weight:600;line-height:1.3}.rail span{font-size:14px;color:var(--dim)}
+.packs{margin-top:clamp(90px,11vw,160px)}
+.tray{border-radius:var(--r);background:#fff;color:var(--ink);padding:clamp(16px,2.4vw,36px)}
+.list{display:flex;flex-wrap:wrap;gap:6px}
+.list button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--mist);font-weight:500;white-space:nowrap}.list button:hover{background:var(--line)}
+.list span{margin-left:7px;color:var(--soft);font-size:14px}.list [aria-pressed=true]{background:var(--ink);color:#fff}.list [aria-pressed=true] span{color:var(--dim)}
+#scene{width:100%;height:auto;aspect-ratio:16/9}.note{font-size:14px;color:var(--soft)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:28px}
+.items div{padding:10px 12px 14px;border-radius:20px;background:var(--mist)}
+.items i{display:block;aspect-ratio:1;background:no-repeat;mix-blend-mode:multiply;margin-bottom:4px}.items b{display:block;font-weight:600;line-height:1.3}.items span{font-size:14px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px;margin-top:clamp(56px,7vw,100px)}.facts p{margin-top:10px;color:var(--dim)}
 
-#commission{background:#a82216;color:#fff}
-#commission :focus-visible{outline-color:#fff}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 72px}
-.two p{margin-top:16px;font-size:19px}
-.who b{font-weight:800;user-select:all;overflow-wrap:anywhere}
-ul{list-style:none;margin:12px 0 0;padding:0}li{padding:13px 0;border-bottom:1px solid #ffffff59}li:last-child{border:0}
-footer{padding-block:28px;font-size:14px;color:var(--soft)}footer p{max-width:none}
+#commission{background:var(--night)}
+#commission>div{border-radius:var(--r) var(--r) 0 0;background:var(--hot);padding-block:clamp(56px,7vw,110px) 28px}
+#commission :focus-visible{outline-color:var(--ink)}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:48px 80px;margin-top:clamp(40px,5vw,72px)}
+.two p{font-size:20px;line-height:1.45}.two dl{display:grid;gap:10px;margin-top:32px}
+.two dl div{display:flex;align-items:center;gap:16px;padding:14px 14px 14px 24px;border-radius:28px;background:#fff}
+.two dt{color:var(--soft)}.two dd{margin-right:auto;font:600 clamp(20px,2.2vw,30px)/1.2 "Funnel Display",sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;user-select:all}
+.two ul{list-style:none;margin-top:14px}.two li{padding:13px 0;border-bottom:1px solid #0b0c0e40}.two li:last-child{border:0}
+footer{margin-top:clamp(48px,6vw,90px);font-size:14px}footer p{max-width:none}
 
-dialog{border:0;padding:0;border-radius:18px;width:min(640px,100vw - 32px);max-height:calc(100dvh - 32px);color:var(--ink);background:var(--bg)}
-dialog::backdrop{background:#0b0d10d9}
-#stage{border-radius:0;height:min(58dvh,520px);padding:12px}
+dialog{border:0;padding:0;border-radius:var(--r);width:min(820px,100vw - 32px);max-height:calc(100dvh - 32px);color:var(--ink);background:#fff}
+dialog::backdrop{background:#0b0c0eb3;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+dialog[open]{animation:in .35s cubic-bezier(.2,.8,.2,1)}
+#stage{height:min(66dvh,640px);padding:12px}
+/* six older clips were filmed on a grey floor (219,220,223) */
+#stage.floor{background:#dbdcdf}
 #stage>*{width:100%;height:100%;object-fit:contain}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 20px;border-top:1px solid var(--line)}
-.bar div{margin-right:auto}.bar p{font-size:15px;color:var(--soft)}
-.bar button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--tile);font-weight:600}.bar button:hover{background:var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 20px 20px 24px}.bar div{margin-right:auto}.bar p{font-size:15px;color:var(--soft);margin-top:6px}
 
-@media(max-width:860px){
-.show video{height:auto;aspect-ratio:460/424}
-.packs{grid-template-columns:minmax(0,1fr)}
-.list{position:static;display:flex;scrollbar-width:none;gap:8px;overflow-x:auto;margin-inline:-20px;padding:4px 20px 10px}
-.list button{flex:none;border:0;background:var(--tile);border-radius:22px;padding:0 16px}
-.list [aria-pressed=true]{background:var(--ink);color:var(--bg)}.list [aria-pressed=true] span{color:var(--bg)}
-.facts,.two,.char{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){
-.top a.l{display:none}.hero{grid-template-columns:minmax(0,1fr)}
-.pick{grid-template-columns:repeat(3,1fr)}.g{grid-template-columns:1fr 1fr;gap:22px 12px}.items{grid-template-columns:repeat(3,1fr);gap:20px 12px}
-.items b{font-size:15px}.logo{font-size:17px}.seg{width:100%}.seg button{flex:1}
-.bar div{flex:1 0 100%}.bar button{flex:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){.top .l{display:none}}
+@media(max-width:1000px){
+.top .x{display:none}.facts,.two{grid-template-columns:minmax(0,1fr)}
+:root{--r:24px}.w{width:calc(100% - 32px)}.top{width:calc(100% - 32px);top:10px}.top .logo{margin-right:auto;padding-left:12px}
+.stage{height:auto;min-height:0;padding-top:76px}
+.ghost{position:static;font-size:min(24vw,calc(176vw/var(--n)))}
+.stage video{position:relative;left:auto;bottom:auto;translate:none;width:100%;height:auto;max-height:46svh;object-fit:contain;margin-top:-5vw}
+.foot{position:static}.foot .w{flex-direction:column;align-items:stretch;gap:36px}.who{order:-1;width:100%}h1{font-size:clamp(42px,12.5vw,76px)}
+.scene{height:auto;min-height:0;position:relative;padding-top:20px}.scene video,.scene:nth-child(even) video{position:static;width:100%;height:auto}
+.scene .w{height:auto;padding-bottom:36px}.scene .txt{width:100%}.scene:nth-child(n+2){margin-top:-24px}
+.rack{grid-template-columns:1fr 1fr;gap:10px}.rack div,.rack div:nth-child(n){grid-column:auto;height:62vw}.rack div:first-child{grid-column:1/-1;height:88vw}
+.rack video{height:80%}.rack h3{left:16px;top:auto;bottom:16px;max-width:85%;font-size:20px}.rack .play{right:10px;top:10px}
+.rail{padding-inline:16px;scroll-padding-inline:16px;grid-auto-columns:clamp(160px,46vw,260px);gap:10px}.rail button{padding:12px;border-radius:22px}
+.arrows{display:none}.seg{width:100%}.seg button{flex:1}
+.list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.list button{flex:none}
+.items{grid-template-columns:1fr 1fr}.two dl div{padding-left:18px;gap:10px}.bar div{flex:1 0 100%}.bar button{flex:1;justify-content:center}}
+/* a creature grows a little as its screen arrives */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:1001px){.scene video{animation:grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}@keyframes grow{from{scale:.72}}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style></head><body>
-<div class="top"><div class="w"><a class="logo" href="#top"><svg viewBox="0 0 34 28" aria-hidden="true"><path fill="#eff1f4" d="M0 28 11 11l5 2-7 15z"/><path fill="#e5402f" d="M12 28 22 2l12 26z"/></svg>PORTFOLIO</a>
-<a class="l" href="#studs">Studs</a><a class="l" href="#nostud">No stud</a><a class="btn" href="#commission">Commission</a></div></div>
+<nav class="top" aria-label="Main"><a class="logo" href="#top"><svg viewBox="0 0 34 28" aria-hidden="true"><path fill="#0b0c0e" d="M0 28 11 11l5 2-7 15z"/><path fill="#ff4d2e" d="M12 28 22 2l12 26z"/></svg>PORTFOLIO</a>
+<a class="l" href="#characters">Creatures</a><a class="l x" href="#weapons">Weapons</a><a class="l" href="#studs">Studs</a><a class="btn" href="#commission">Commission</a></nav>
 <main id="top">
-<div class="w hero"><div><h1>3D models for Roblox games</h1><p>Two styles: chunky studs, or smooth and detailed with no stud. Choose what you like and commission your own.</p><div class="go"><a class="btn" href="#studs">See Studs</a><a class="btn alt" href="#nostud">See No stud</a></div></div>
-<div class="show"><div class="studio"><video id="hv" muted loop playsinline></video></div><div class="cap"><b id="hn"></b><span id="hi"></span></div></div>
-<div class="pick" id="pick" role="group" aria-label="Choose the featured model"></div></div>
-<div class="part" id="studs"><div class="w"><h2>Studs</h2><p>Chunky models covered in studs, made to match classic Roblox parts.</p></div>
-<section id="creatures"><div class="w"><div class="head"><div><h3>Creatures</h3><p>Select one to watch it move.</p></div><div class="seg" id="seg" role="group" aria-label="Creature type"><button data-k="leg">Legends</button><button data-k="ani">Animals</button></div></div><div class="g" id="g"></div></div></section>
-<section id="props"><div class="w"><div class="head"><div><h3>Prop packs</h3><p><span id="count"></span> props in matching sets, enough to dress a whole area.</p></div></div>
-<div class="packs"><div class="list" id="list" role="group" aria-label="Choose a pack"></div><div><div class="studio"><img id="scene" alt="" width="1600" height="900"></div><p class="note">The grey figure is a Roblox player, 5 studs tall.</p><div class="items" id="items"></div></div></div></div></section>
-<div class="w facts"><div><h3>Light</h3><p>Every prop mesh stays under 20,000 triangles.</p></div><div><h3>Ready to move</h3><p>Creatures are split into jointed parts that walk, fly, swim, hop or crawl.</p></div><div><h3>True to scale</h3><p>Everything is sized in studs beside a 5-stud player.</p></div></div>
-</div>
-<div class="part" id="nostud"><div class="w"><h2>No stud</h2><p>Smooth, sculpted models with fine detail.</p></div>
-<section id="characters"><div class="w"><div class="head"><div><h3>Detailed characters</h3><p>Shown moving, with the front, the back and both sides.</p></div></div><div id="show"></div></div></section>
-<section id="weapons"><div class="w"><div class="head"><div><h3>Weapons</h3><p>Select one to watch it turn and move.</p></div></div><div class="g" data-k="wep"></div></div></section>
-<section id="outfits"><div class="w"><div class="head"><div><h3>R6 outfits</h3><p>Clothes and full characters on the Roblox R6 body. Select one to see it from four sides.</p></div></div><div class="g" data-k="out"></div></div></section>
-</div>
-<section id="commission"><div class="w two"><div><h2>Commission a model</h2><p>With studs or without: a creature, a character, a prop or a full pack. Price and timing depend on the model.</p><p class="who">Discord: <b>yanis.93300</b><br>Roblox: <b>THE_YANIS</b></p></div>
-<div><h3>What to send</h3><ul><li>What you need, and how many models</li><li>Reference images, or a model from this page</li><li>Static or moving</li><li>Size in studs and any triangle limit</li><li>Your deadline and budget</li></ul></div></div></section>
+<section class="stage" id="rigs"><div class="ghost" aria-hidden="true"></div><video></video>
+<div class="foot"><div class="w"><div><h1>3D models for Roblox games</h1><div class="go"><a class="btn" href="#commission">Commission a model</a><a class="btn alt" href="#studs">See Studs</a></div></div>
+<div class="who"><div class="now"><div><h3></h3><p></p></div><button class="play"></button></div><div class="picks" role="group" aria-label="Choose an R6 character"></div></div></div></div></section>
+<section class="turn" id="turn"><div><h2>Every side</h2><div class="spin" role="img"></div><p>Keep scrolling to turn the model.</p></div></section>
+<section id="characters"><div class="w title"><h2>Creatures</h2><p class="lead">Smooth, detailed models with their own animations.</p></div><div id="show"></div></section>
+<section id="weapons"><div class="w title"><h2>Weapons</h2><p class="lead">Blades and sabers, each with its own move.</p></div><div class="w rack" id="rack"></div></section>
+<section class="night" id="studs"><div class="w title"><h2>Studs</h2><p class="lead">Chunky models covered in studs, made to match classic Roblox parts.</p></div>
+<div class="w bar2"><div><h3>Creatures</h3><p class="soft">Select one to watch it move.</p></div><div class="seg" id="seg" role="group" aria-label="Creature type"><button data-k="leg">Legends</button><button data-k="ani">Animals</button></div><div class="arrows"><button id="left">Back</button><button id="right">More</button></div></div><div class="rail" id="g"></div>
+<div class="w packs"><div class="bar2"><div><h3>Prop packs</h3><p class="soft"><span id="count"></span> props in matching sets, enough to dress a whole area.</p></div></div>
+<div class="tray"><div class="list" id="list" role="group" aria-label="Choose a pack"></div><img id="scene" alt="" width="1600" height="900"><p class="note">The grey figure is a Roblox player, 5 studs tall.</p><div class="items" id="items"></div></div>
+<div class="facts"><div><h3>Light</h3><p>Every prop mesh stays under 20,000 triangles.</p></div><div><h3>Ready to move</h3><p>Creatures are split into jointed parts that walk, fly, swim, hop or crawl.</p></div><div><h3>True to scale</h3><p>Everything is sized in studs beside a 5-stud player.</p></div></div></div></section>
+<section id="commission"><div><div class="w"><h2>Commission a model</h2><div class="two"><div><p>With studs or without: a creature, a character, a prop or a full pack. Price and timing depend on the model.</p>
+<dl><div><dt>Discord</dt><dd>yanis.93300</dd><button class="btn" data-copy="yanis.93300">Copy</button></div><div><dt>Roblox</dt><dd>THE_YANIS</dd><button class="btn" data-copy="THE_YANIS">Copy</button></div></dl></div>
+<div><h3>What to send</h3><ul><li>What you need, and how many models</li><li>Reference images, or a model from this page</li><li>Static or moving</li><li>Size in studs and any triangle limit</li><li>Your deadline and budget</li></ul></div></div>
+<footer><p>PORTFOLIO by THE_YANIS. Independent work, not affiliated with Roblox Corporation.</p></footer></div></div></section>
 </main>
-<footer><div class="w"><p>PORTFOLIO by THE_YANIS. Independent work, not affiliated with Roblox Corporation.</p></div></footer>
-<dialog id="dlg" aria-labelledby="dn"><div id="stage"></div><div class="bar"><div><h3 id="dn"></h3><p id="di"></p></div><button id="prev">Previous</button><button id="next">Next</button><button id="close">Close</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dn"><div id="stage"></div><div class="bar"><div><h3 id="dn"></h3><p id="di"></p></div><button class="btn alt" id="prev">Previous</button><button class="btn alt" id="next">Next</button><button class="btn" id="close">Close</button></div></dialog>
 <script>
 {
-const DATA = {"creatures":[{"id":"Abyssor","tri":null,"move":null,"v":true},{"id":"Astraleth","tri":36496,"move":"swim","v":true},{"id":"Aurorel","tri":null,"move":null,"v":true},{"id":"Axolotl","tri":10448,"move":"walk","v":true},{"id":"Bear","tri":10008,"move":"walk","v":true},{"id":"Brakmor","tri":null,"move":null,"v":true},{"id":"Capybara","tri":9290,"move":"walk","v":true},{"id":"Cat","tri":7149,"move":"walk","v":true},{"id":"Cerbrax","tri":34380,"move":"walk","v":true},{"id":"Chick","tri":5675,"move":"walk","v":true},{"id":"Cow","tri":8474,"move":"walk","v":true},{"id":"Crab","tri":8432,"move":"crawl","v":true},{"id":"CrystalStag","tri":18054,"move":"walk","v":true},{"id":"Dog","tri":4038,"move":"walk","v":true},{"id":"Duck","tri":7640,"move":"walk","v":true},{"id":"Elephant","tri":10742,"move":"walk","v":true},{"id":"FireLion","tri":25302,"move":"walk","v":true},{"id":"Fox","tri":6998,"move":"walk","v":true},{"id":"Frog","tri":8376,"move":"hop","v":true},{"id":"Giraffe","tri":11169,"move":"walk","v":true},{"id":"Givralith","tri":28432,"move":"walk","v":true},{"id":"Griffon","tri":null,"move":null,"v":true},{"id":"Hamster","tri":6722,"move":"walk","v":true},{"id":"Horse","tri":7954,"move":"walk","v":true},{"id":"JadeDragon","tri":12814,"move":"walk","v":true},{"id":"Kitsaro","tri":31027,"move":"walk","v":true},{"id":"Koala","tri":10424,"move":"walk","v":true},{"id":"Lion","tri":9568,"move":"walk","v":true},{"id":"Monkey","tri":6289,"move":"walk","v":true},{"id":"Noctelan","tri":null,"move":null,"v":true},{"id":"Otter","tri":8034,"move":"walk","v":true},{"id":"Paladin","tri":null,"move":null,"v":true},{"id":"Panda","tri":6014,"move":"walk","v":true},{"id":"Penguin","tri":6050,"move":"walk","v":true},{"id":"Pig","tri":9100,"move":"walk","v":true},{"id":"Rabbit","tri":5240,"move":"hop","v":true},{"id":"Raccoon","tri":9068,"move":"walk","v":true},{"id":"RedDragon","tri":41150,"move":"walk","v":true},{"id":"Rex","tri":9132,"move":"walk","v":true},{"id":"Rooster","tri":10848,"move":"walk","v":true},{"id":"Seraphin","tri":null,"move":null,"v":false},{"id":"Sheep","tri":6466,"move":"walk","v":true},{"id":"Skorpyre","tri":27068,"move":"crawl","v":true},{"id":"Slime","tri":9008,"move":"hop","v":true},{"id":"Solaryx","tri":37433,"move":"fly","v":true},{"id":"StormDragon","tri":21060,"move":"walk","v":true},{"id":"Tiger","tri":10378,"move":"walk","v":true},{"id":"Tortoise","tri":10886,"move":"walk","v":true},{"id":"PereNoel","tri":24568,"move":"walk","v":true,"kind":"leg"},{"id":"Capyhotte","tri":12626,"move":"walk","v":true,"kind":"leg"},{"id":"Sapinours","tri":9448,"move":"walk","v":true,"kind":"leg"},{"id":"Bonhomuscle","tri":7166,"move":"walk","v":true,"kind":"leg"},{"id":"Buchat","tri":7912,"move":"walk","v":true,"kind":"leg"},{"id":"Dindaura","tri":10269,"move":"walk","v":true,"kind":"leg"},{"id":"Painepic","tri":7556,"move":"walk","v":true,"kind":"leg"}],"packs":[{"id":"HatchLab","items":[["Incubator",8406],["HeatLamp",3720],["EggScale",3692],["ConveyorBelt",4392],["HatchPod",7030],["FusionMachine",9840],["EggVault",7748],["EggCart",11536]]},{"id":"EggsLegends","items":[["StormEgg",3922],["StagEgg",2060],["LionEgg",2974],["JadeEgg",4062],["RubyEgg",5742],["KitsuneEgg",2174],["PhoenixEgg",3502],["FrostEgg",3640],["WhaleEgg",3696],["ScorpionEgg",5127],["HoundEgg",7362],["SeraphEgg",3098]]},{"id":"EggsElements","items":[["FireEgg",3078],["IceEgg",1194],["ForestEgg",1814],["StormEgg",1916],["RoyalEgg",2380],["VoidEgg",1497],["OceanEgg",2736],["GalaxyEgg",2198],["CandyEgg",2595]]},{"id":"EggsRarity","items":[["CommonEgg",783],["UncommonEgg",2098],["RareEgg",2982],["EpicEgg",3064],["LegendaryEgg",3792],["MythicEgg",5084],["DivineEgg",3178],["SecretEgg",1972],["HatchedShell",1303]]},{"id":"EggsAnimals","items":[["DogEgg",2430],["CatEgg",2397],["RabbitEgg",2375],["CowEgg",2457],["PigEgg",2327],["FoxEgg",2258],["PandaEgg",2490],["TigerEgg",3009],["FrogEgg",2484],["PenguinEgg",2146]]},{"id":"Nests","items":[["StrawNest",6160],["TwigNest",6523],["LeafNest",5846],["StoneNest",4822],["IceNest",2434],["LavaNest",7704],["CloudNest",4520],["CrystalNest",2140],["RoyalNest",6670]]},{"id":"StealBase","items":[["PedestalWood",3128],["PedestalGold",2470],["PedestalMythic",1474],["LaserGate",3312],["ShopStall",7088],["LuckyWheel",2476],["WheelDisc",3384],["Leaderboard",2752],["RebirthAltar",5844],["MagicPortal",4156],["CashRegister",3318],["BearTrap",1692],["SirenPost",1674]]},{"id":"Treasure","items":[["ChestClosed",6828],["ChestOpen",18798],["RoyalChest",9934],["GoldPile",14542],["GemPile",6132],["Crown",4528],["GoldenIdol",6184],["CoinStack",8576],["TreasureMap",3517],["DragonHoard",17844]]},{"id":"TreesForest","items":[["OakTree",5859],["PineTree",4702],["BirchTree",5780],["WillowTree",6250],["CherryTree",6339],["MapleTree",6547],["PalmTree",5710],["AncientTree",9478],["BerryBush",6400]]},{"id":"Nature","items":[["Boulder",1358],["MossRock",1964],["RockArch",4775],["CrystalCluster",620],["Geode",1770],["Tulips",2200],["Sunflower",2212],["GiantMushroom",2210],["FairyMushrooms",3640],["Cactus",4790],["CactusBall",2614],["FallenLog",2624],["Stump",1494],["SnapPlant",2972]]},{"id":"Fences","items":[["WoodFence",2838],["WoodPost",968],["WoodGate",3604],["StoneWall",5072],["StonePillar",1006],["StoneArch",3260],["IronFence",3230],["IronPost",528],["HedgeWall",8228],["HedgeArch",14796],["RopeFence",4158],["CrystalFence",898]]},{"id":"Lights","items":[["StreetLantern",2504],["StandingTorch",3494],["Brazier",5406],["PaperLanterns",9568],["CrystalLamp",1232],["CandleGroup",3530],["MushroomLamp",4462],["Campfire",4794],["TikiTorch",4904],["StarLamp",3474]]},{"id":"Food","items":[["Burger",2552],["HotDog",1100],["Fries",1076],["PizzaSlice",1460],["Taco",2440],["Donut",2592],["IceCream",3476],["Cupcake",1772],["BirthdayCake",8390],["Watermelon",1352],["Sushi",2570],["BubbleTea",2662]]},{"id":"WinterFest","items":[["ChristmasTree",19122],["Snowman",3136],["GiftStack",3412],["SantaSleigh",5402],["CandyArch",4196],["Igloo",4565],["SnowGlobe",3790],["Nutcracker",5928],["GingerHouse",10796],["Fireplace",12772]]},{"id":"Spooky","items":[["JackLantern",1500],["PumpkinStack",3112],["Tombstone",1296],["AngelGrave",1898],["Coffin",1596],["Cauldron",2953],["Scarecrow",2976],["HauntedTree",2317],["SkullPile",2819],["WebPost",1610],["CandySack",2648],["WitchBroom",2308]]},{"id":"EggsNoel","items":[["NoelEgg",2942]]}],"showcase":[{"id":"Auridrak","text":"Dragon paladin, animated: idle and walk.","views":true},{"id":"Azuryn","text":"Storm dragon, animated: idle with a roar, then flying.","views":true},{"id":"Mimic","text":"Treasure chest monster, animated: idle and walk."}],"extras":[{"id":"CrossSword","name":"Black Cross Sword","text":"Turns, then slashes","kind":"wep","v":true},{"id":"GreenBlade","name":"Green Notched Blade","text":"Turns, then slashes","kind":"wep","v":true},{"id":"Saber","name":"Saber and Scabbard","text":"Turns, then slashes","kind":"wep","v":true},{"id":"SawSword","name":"Saw Sword","text":"Turns, then slashes","kind":"wep","v":true},{"id":"FanBlade","name":"Fan Blade","text":"Turns, folds and opens","kind":"wep","v":true},{"id":"WhiteHaori","name":"White Haori","text":"Full character","kind":"out"},{"id":"WhiteKimono","name":"White Kimono","text":"Full character","kind":"out"},{"id":"RedKimono","name":"Red Patchwork Kimono","text":"Outfit with sword","kind":"out"},{"id":"BlackCoat","name":"Black Coat","text":"Outfit with three swords","kind":"out"},{"id":"PurpleRope","name":"Purple Rope Outfit","text":"Outfit with sword","kind":"out"}]};
+const DATA = {"creatures":[{"id":"Abyssor","tri":null,"move":null,"v":true},{"id":"Astraleth","tri":36496,"move":"swim","v":true},{"id":"Aurorel","tri":null,"move":null,"v":true},{"id":"Axolotl","tri":10448,"move":"walk","v":true},{"id":"Bear","tri":10008,"move":"walk","v":true},{"id":"Brakmor","tri":null,"move":null,"v":true},{"id":"Capybara","tri":9290,"move":"walk","v":true},{"id":"Cat","tri":7149,"move":"walk","v":true},{"id":"Cerbrax","tri":34380,"move":"walk","v":true},{"id":"Chick","tri":5675,"move":"walk","v":true},{"id":"Cow","tri":8474,"move":"walk","v":true},{"id":"Crab","tri":8432,"move":"crawl","v":true},{"id":"CrystalStag","tri":18054,"move":"walk","v":true},{"id":"Dog","tri":4038,"move":"walk","v":true},{"id":"Duck","tri":7640,"move":"walk","v":true},{"id":"Elephant","tri":10742,"move":"walk","v":true},{"id":"FireLion","tri":25302,"move":"walk","v":true},{"id":"Fox","tri":6998,"move":"walk","v":true},{"id":"Frog","tri":8376,"move":"hop","v":true},{"id":"Giraffe","tri":11169,"move":"walk","v":true},{"id":"Givralith","tri":28432,"move":"walk","v":true},{"id":"Griffon","tri":null,"move":null,"v":true},{"id":"Hamster","tri":6722,"move":"walk","v":true},{"id":"Horse","tri":7954,"move":"walk","v":true},{"id":"JadeDragon","tri":12814,"move":"walk","v":true},{"id":"Kitsaro","tri":31027,"move":"walk","v":true},{"id":"Koala","tri":10424,"move":"walk","v":true},{"id":"Lion","tri":9568,"move":"walk","v":true},{"id":"Monkey","tri":6289,"move":"walk","v":true},{"id":"Noctelan","tri":null,"move":null,"v":true},{"id":"Otter","tri":8034,"move":"walk","v":true},{"id":"Paladin","tri":null,"move":null,"v":true},{"id":"Panda","tri":6014,"move":"walk","v":true},{"id":"Penguin","tri":6050,"move":"walk","v":true},{"id":"Pig","tri":9100,"move":"walk","v":true},{"id":"Rabbit","tri":5240,"move":"hop","v":true},{"id":"Raccoon","tri":9068,"move":"walk","v":true},{"id":"RedDragon","tri":41150,"move":"walk","v":true},{"id":"Rex","tri":9132,"move":"walk","v":true},{"id":"Rooster","tri":10848,"move":"walk","v":true},{"id":"Seraphin","tri":null,"move":null,"v":false},{"id":"Sheep","tri":6466,"move":"walk","v":true},{"id":"Skorpyre","tri":27068,"move":"crawl","v":true},{"id":"Slime","tri":9008,"move":"hop","v":true},{"id":"Solaryx","tri":37433,"move":"fly","v":true},{"id":"StormDragon","tri":21060,"move":"walk","v":true},{"id":"Tiger","tri":10378,"move":"walk","v":true},{"id":"Tortoise","tri":10886,"move":"walk","v":true},{"id":"PereNoel","tri":24568,"move":"walk","v":true,"kind":"leg"},{"id":"Capyhotte","tri":12626,"move":"walk","v":true,"kind":"leg"},{"id":"Sapinours","tri":9448,"move":"walk","v":true,"kind":"leg"},{"id":"Bonhomuscle","tri":7166,"move":"walk","v":true,"kind":"leg"},{"id":"Buchat","tri":7912,"move":"walk","v":true,"kind":"leg"},{"id":"Dindaura","tri":10269,"move":"walk","v":true,"kind":"leg"},{"id":"Painepic","tri":7556,"move":"walk","v":true,"kind":"leg"}],"packs":[{"id":"HatchLab","items":[["Incubator",8406],["HeatLamp",3720],["EggScale",3692],["ConveyorBelt",4392],["HatchPod",7030],["FusionMachine",9840],["EggVault",7748],["EggCart",11536]]},{"id":"EggsLegends","items":[["StormEgg",3922],["StagEgg",2060],["LionEgg",2974],["JadeEgg",4062],["RubyEgg",5742],["KitsuneEgg",2174],["PhoenixEgg",3502],["FrostEgg",3640],["WhaleEgg",3696],["ScorpionEgg",5127],["HoundEgg",7362],["SeraphEgg",3098]]},{"id":"EggsElements","items":[["FireEgg",3078],["IceEgg",1194],["ForestEgg",1814],["StormEgg",1916],["RoyalEgg",2380],["VoidEgg",1497],["OceanEgg",2736],["GalaxyEgg",2198],["CandyEgg",2595]]},{"id":"EggsRarity","items":[["CommonEgg",783],["UncommonEgg",2098],["RareEgg",2982],["EpicEgg",3064],["LegendaryEgg",3792],["MythicEgg",5084],["DivineEgg",3178],["SecretEgg",1972],["HatchedShell",1303]]},{"id":"EggsAnimals","items":[["DogEgg",2430],["CatEgg",2397],["RabbitEgg",2375],["CowEgg",2457],["PigEgg",2327],["FoxEgg",2258],["PandaEgg",2490],["TigerEgg",3009],["FrogEgg",2484],["PenguinEgg",2146]]},{"id":"Nests","items":[["StrawNest",6160],["TwigNest",6523],["LeafNest",5846],["StoneNest",4822],["IceNest",2434],["LavaNest",7704],["CloudNest",4520],["CrystalNest",2140],["RoyalNest",6670]]},{"id":"StealBase","items":[["PedestalWood",3128],["PedestalGold",2470],["PedestalMythic",1474],["LaserGate",3312],["ShopStall",7088],["LuckyWheel",2476],["WheelDisc",3384],["Leaderboard",2752],["RebirthAltar",5844],["MagicPortal",4156],["CashRegister",3318],["BearTrap",1692],["SirenPost",1674]]},{"id":"Treasure","items":[["ChestClosed",6828],["ChestOpen",18798],["RoyalChest",9934],["GoldPile",14542],["GemPile",6132],["Crown",4528],["GoldenIdol",6184],["CoinStack",8576],["TreasureMap",3517],["DragonHoard",17844]]},{"id":"TreesForest","items":[["OakTree",5859],["PineTree",4702],["BirchTree",5780],["WillowTree",6250],["CherryTree",6339],["MapleTree",6547],["PalmTree",5710],["AncientTree",9478],["BerryBush",6400]]},{"id":"Nature","items":[["Boulder",1358],["MossRock",1964],["RockArch",4775],["CrystalCluster",620],["Geode",1770],["Tulips",2200],["Sunflower",2212],["GiantMushroom",2210],["FairyMushrooms",3640],["Cactus",4790],["CactusBall",2614],["FallenLog",2624],["Stump",1494],["SnapPlant",2972]]},{"id":"Fences","items":[["WoodFence",2838],["WoodPost",968],["WoodGate",3604],["StoneWall",5072],["StonePillar",1006],["StoneArch",3260],["IronFence",3230],["IronPost",528],["HedgeWall",8228],["HedgeArch",14796],["RopeFence",4158],["CrystalFence",898]]},{"id":"Lights","items":[["StreetLantern",2504],["StandingTorch",3494],["Brazier",5406],["PaperLanterns",9568],["CrystalLamp",1232],["CandleGroup",3530],["MushroomLamp",4462],["Campfire",4794],["TikiTorch",4904],["StarLamp",3474]]},{"id":"Food","items":[["Burger",2552],["HotDog",1100],["Fries",1076],["PizzaSlice",1460],["Taco",2440],["Donut",2592],["IceCream",3476],["Cupcake",1772],["BirthdayCake",8390],["Watermelon",1352],["Sushi",2570],["BubbleTea",2662]]},{"id":"WinterFest","items":[["ChristmasTree",19122],["Snowman",3136],["GiftStack",3412],["SantaSleigh",5402],["CandyArch",4196],["Igloo",4565],["SnowGlobe",3790],["Nutcracker",5928],["GingerHouse",10796],["Fireplace",12772]]},{"id":"Spooky","items":[["JackLantern",1500],["PumpkinStack",3112],["Tombstone",1296],["AngelGrave",1898],["Coffin",1596],["Cauldron",2953],["Scarecrow",2976],["HauntedTree",2317],["SkullPile",2819],["WebPost",1610],["CandySack",2648],["WitchBroom",2308]]},{"id":"EggsNoel","items":[["NoelEgg",2942]]}],"showcase":[{"id":"Auridrak","text":"Dragon paladin, animated: idle and walk.","views":true},{"id":"Azuryn","text":"Storm dragon, animated: idle with a roar, then flying.","views":true},{"id":"Mimic","text":"Treasure chest monster, animated: idle and walk.","views":true}],"extras":[{"id":"CrossSword","name":"Black Cross Sword","text":"Turns, then slashes","kind":"wep","v":true},{"id":"GreenBlade","name":"Green Notched Blade","text":"Turns, then slashes","kind":"wep","v":true},{"id":"Saber","name":"Saber and Scabbard","text":"Turns, then slashes","kind":"wep","v":true},{"id":"SawSword","name":"Saw Sword","text":"Turns, then slashes","kind":"wep","v":true},{"id":"FanBlade","name":"Fan Blade","text":"Turns, folds and opens","kind":"wep","v":true},{"id":"WhiteHaori","name":"White Haori","text":"Full character: walks, then a punch combo","kind":"out","v":true},{"id":"WhiteKimono","name":"White Kimono","text":"Full character: walks, then a punch combo","kind":"out","v":true},{"id":"RedKimono","name":"Red Patchwork Kimono","text":"Outfit with sword: walks, then a punch combo","kind":"out","v":true},{"id":"BlackCoat","name":"Black Coat","text":"Outfit with three swords: walks, then a punch combo","kind":"out","v":true},{"id":"PurpleRope","name":"Purple Rope Outfit","text":"Outfit with sword: walks, then a punch combo","kind":"out","v":true}]};
 const $ = i => document.getElementById(i), num = n => n.toLocaleString('en-US');
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const NAMES = {PereNoel:'Evil Santa',Capyhotte:'Gift Capybara',Sapinours:'Christmas Tree Bear',Bonhomuscle:'Muscle Snowman',Buchat:'Yule Log Cat',Dindaura:'Cool Turkey',Painepic:'Gingerbread Man',NoelEgg:'Christmas Egg',RedDragon:'Ruby Dragon',Rex:'T-Rex',ChestOpen:'Open Chest',ChestClosed:'Closed Chest',PedestalGold:'Gold Pedestal',PedestalWood:'Wood Pedestal',PedestalMythic:'Mythic Pedestal'};
-const name = s => NAMES[s] || by[s]?.name || s.replace(/([a-z])([A-Z])/g, '$1 $2');
+const extras = k => (DATA.extras || []).filter(c => c.kind === k).map(c => c.id);
 const by = Object.fromEntries(DATA.creatures.concat(DATA.showcase, DATA.extras || []).map(c => [c.id, c]));
+const name = s => NAMES[s] || by[s]?.name || s.replace(/([a-z])([A-Z])/g, '$1 $2');
 const leg = 'RedDragon Kitsaro Skorpyre JadeDragon StormDragon FireLion Givralith Solaryx Astraleth Cerbrax CrystalStag Seraphin Paladin Griffon Noctelan Aurorel Abyssor Brakmor'.split(' ').concat(DATA.creatures.filter(c => c.kind === 'leg').map(c => c.id));
 const sets = {leg, ani: DATA.creatures.map(c => c.id).filter(i => !leg.includes(i))};
-for (const k of ['wep', 'out']) sets[k] = (DATA.extras || []).filter(c => c.kind === k).map(c => c.id);
 const MOVE = {walk:'Walks',fly:'Flies',swim:'Swims',hop:'Hops',crawl:'Crawls'};
 const LATE = {Abyssor:'fly',Aurorel:'walk',Brakmor:'walk',Griffon:'walk',Noctelan:'walk',Paladin:'walk'};
 const info = c => c.text || [MOVE[c.move || LATE[c.id]] || 'Picture only', c.tri && num(c.tri) + ' triangles'].filter(Boolean).join(', ');
 const press = (box, key, val) => { for (const b of box.children) b.setAttribute('aria-pressed', b.dataset[key] === val); };
+const redo = e => { if (!rig) return; e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); };
 
-// featured creature
-const feature = id => {
-  press($('pick'), 'f', id);
-  const v = $('hv'); v.src = `v/${id}.mp4`; v.controls = still; v.setAttribute('aria-label', name(id) + ' moving');
-  if (!still) v.play().catch(() => { v.controls = true; });
-  $('hn').textContent = name(id); $('hi').textContent = by[id].text || info(by[id]);
-  v.parentNode.classList.toggle('sky', !!by[id].text);
+// clips: each has its pause button and plays only while it is on screen
+const seen = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting: on}) => { v.near = on; on && !v.held ? v.play().catch(() => {}) : v.pause(); }), {threshold: .15});
+const clip = (v, b, what) => {
+  Object.assign(v, {muted: true, loop: true, playsInline: true, held: still});
+  const label = () => { b.textContent = v.paused ? 'Play' : 'Pause'; b.setAttribute('aria-label', b.textContent + ' ' + what); };
+  v.onplay = v.onpause = label; label();
+  b.onclick = () => { v.held = !v.paused; v.held ? v.pause() : v.play().catch(() => {}); };
+  seen.observe(v);
 };
-$('pick').innerHTML = ['Azuryn','Auridrak','RedDragon','Kitsaro','Skorpyre','JadeDragon'].map(i => `<button data-f="${i}" class="${by[i].text ? 'sky' : ''}" aria-label="${name(i)}"><img src="c/${i}.webp" alt=""></button>`).join('');
-$('pick').onclick = e => { const b = e.target.closest('[data-f]'); if (b) feature(b.dataset.f); };
-feature('Azuryn');
 
-// detailed characters: a clip plays only while it is on screen
-$('show').innerHTML = DATA.showcase.map(c => `<div class="char"><video src="v/${c.id}.mp4" width="720" height="720" muted loop playsinline preload="metadata" ${still ? 'controls' : ''} aria-label="${name(c.id)} moving"></video><div><h3>${name(c.id)}</h3><p>${c.text}</p>${c.views ? `<img src="c/${c.id}-views.webp" width="1600" height="600" loading="lazy" alt="${name(c.id)} from the front, the back and both sides">` : ''}</div></div>`).join('');
-if (!still) {
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => { e.target.controls = true; }) : e.target.pause()), {threshold: .25});
-  $('show').querySelectorAll('video').forEach(v => io.observe(v));
-}
+// first screen
+const rigs = extras('out'), hero = $('rigs'), hv = hero.querySelector('video'), picks = hero.querySelector('.picks'), spin = document.querySelector('.spin');
+let rig;
+const pick = id => {
+  press(picks, 'f', id);
+  hv.src = `v/${id}.mp4`; hv.setAttribute('aria-label', name(id) + ' moving'); if (hv.near && !hv.held) hv.play().catch(() => {});
+  const g = hero.querySelector('.ghost'); g.textContent = name(id); g.style.setProperty('--n', Math.max(8, name(id).length)); redo(g); redo(hv); rig = id;
+  hero.querySelector('.who h3').textContent = name(id); hero.querySelector('.who p').textContent = info(by[id]);
+  spin.setAttribute('aria-label', name(id) + ' seen from every side'); if (spin.near) spin.style.backgroundImage = `url(t/${id}.webp)`;
+};
+if (rigs.length) {
+  picks.innerHTML = rigs.map(i => `<button data-f="${i}" aria-label="${name(i)}"><img src="c/${i}.webp" alt=""></button>`).join('');
+  picks.onclick = e => { const b = e.target.closest('[data-f]'); if (b && b.dataset.f !== rig) pick(b.dataset.f); };
+  clip(hv, hero.querySelector('.play'), 'the clip'); pick(rigs[0]);
+  const bar = () => { if (hv.near) picks.style.setProperty('--p', hv.duration ? hv.currentTime / hv.duration : 0); requestAnimationFrame(bar); }; bar();
+  // 36 pictures, ten degrees apart, in one 6 x 6 sheet
+  new IntersectionObserver(([e]) => { spin.near = e.isIntersecting; if (spin.near) spin.style.backgroundImage = `url(t/${rig}.webp)`; }, {rootMargin: '100%'}).observe($('turn'));
+  const turn = () => {
+    const r = $('turn').getBoundingClientRect(), k = Math.round(Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))) * 36) % 36;
+    spin.style.backgroundPosition = `${k % 6 * 20}% ${(k / 6 | 0) * 20}%`;
+  };
+  addEventListener('scroll', turn, {passive: true}); turn();
+} else { $('turn').hidden = true; hero.querySelector('.who').hidden = true; }
 
-// creature grid and viewer
+// sculpted creatures
+$('show').innerHTML = DATA.showcase.map(c => `<article class="scene"><video src="v/${c.id}.mp4" preload="metadata" aria-label="${name(c.id)} moving"></video><div class="w"><div class="txt"><h3>${name(c.id)}</h3><p>${c.text}</p>${c.views ? `<img src="c/${c.id}-views.webp" width="1600" height="600" loading="lazy" alt="${name(c.id)} from several sides">` : ''}<button class="play"></button></div></div></article>`).join('');
+for (const r of $('show').children) clip(r.querySelector('video'), r.querySelector('.play'), r.querySelector('h3').textContent);
+
+// weapons
+const arms = extras('wep'); $('weapons').hidden = !arms.length;
+$('rack').innerHTML = arms.map(i => `<div><video src="v/${i}.mp4" preload="metadata" aria-label="${name(i)}: ${by[i].text}"></video><h3>${name(i)}</h3><button class="play"></button></div>`).join('');
+for (const r of $('rack').children) clip(r.querySelector('video'), r.querySelector('.play'), r.querySelector('h3').textContent);
+
+// studded creatures and their viewer
 let kind = 'leg', at = 0;
 const grid = k => {
-  kind = k; press($('seg'), 'k', k);
-  $('g').dataset.k = k; $('g').innerHTML = cards(k);
+  kind = k; press($('seg'), 'k', k); $('g').scrollLeft = 0;
+  $('g').innerHTML = sets[k].map((i, n) => `<button data-n="${n}"><img src="c/${i}.webp" alt="" loading="lazy"><b>${name(i)}</b><span>${info(by[i])}</span></button>`).join('');
 };
-const cards = k => sets[k].map((i, n) => `<button data-n="${n}"><i class="${by[i].name ? 'full' : ''}"><img src="c/${i}.webp" alt="" loading="lazy"></i><b>${name(i)}</b><span>${info(by[i])}</span></button>`).join('');
 $('seg').onclick = e => { const b = e.target.closest('[data-k]'); if (b) grid(b.dataset.k); };
+const slide = d => $('g').scrollBy({left: d * innerWidth * .8, behavior: still ? 'auto' : 'smooth'});
+$('left').onclick = () => slide(-1); $('right').onclick = () => slide(1);
 const view = n => {
   const l = sets[kind]; at = (n + l.length) % l.length; const c = by[l[at]];
-  $('stage').innerHTML = c.v ? `<video src="v/${c.id}.mp4" ${still ? 'controls' : 'autoplay'} muted loop playsinline aria-label="${name(c.id)} moving"></video>` : `<img src="c/${c.id}${c.name ? '-views' : ''}.webp" alt="${name(c.id)}">`;
-  $('stage').className = c.v ? c.name ? 'studio sky' : LATE[c.id] ? 'studio floor' : 'studio' : '';
+  $('stage').innerHTML = c.v ? `<video src="v/${c.id}.mp4" controls ${still ? '' : 'autoplay'} muted loop playsinline aria-label="${name(c.id)} moving"></video>` : `<img src="c/${c.id}.webp" alt="${name(c.id)}">`;
+  $('stage').className = c.v && LATE[c.id] ? 'floor' : '';
   $('dn').textContent = name(c.id); $('di').textContent = info(c);
 };
-for (const g of document.querySelectorAll('.g')) g.onclick = e => { const b = e.target.closest('[data-n]'); if (b) { kind = g.dataset.k; view(+b.dataset.n); $('dlg').showModal(); $('next').focus(); } };
+$('g').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { view(+b.dataset.n); $('dlg').showModal(); $('next').focus(); } };
 $('prev').onclick = () => view(at - 1); $('next').onclick = () => view(at + 1); $('close').onclick = () => $('dlg').close();
-$('dlg').onkeydown = e => { if (e.key === 'ArrowLeft') view(at - 1); if (e.key === 'ArrowRight') view(at + 1); };
+$('dlg').onkeydown = e => { if (e.target.tagName === 'VIDEO') return; if (e.key === 'ArrowLeft') view(at - 1); if (e.key === 'ArrowRight') view(at + 1); };
 $('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
 $('dlg').onclose = () => { $('stage').innerHTML = ''; };
 grid('leg');
-for (const g of document.querySelectorAll('.g:not(#g)')) { g.innerHTML = cards(g.dataset.k); g.closest('section').hidden = !g.innerHTML; }
 
 // prop packs
 const PN = {EggsNoel:'Christmas egg',EggsLegends:'Legend eggs',EggsElements:'Element eggs',EggsRarity:'Rarity eggs',EggsAnimals:'Animal eggs',HatchLab:'Hatch lab',StealBase:'Player base',TreesForest:'Trees',WinterFest:'Winter',Spooky:'Halloween'};
@@ -204,5 +244,7 @@ const pack = id => {
 };
 $('list').onclick = e => { const b = e.target.closest('[data-p]'); if (b) pack(b.dataset.p); };
 pack('HatchLab');
+
+for (const b of document.querySelectorAll('[data-copy]')) b.onclick = () => navigator.clipboard.writeText(b.dataset.copy).then(() => 'Copied', () => 'Select it to copy').then(t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy'; }, 2000); });
 }
 </script></body></html>
